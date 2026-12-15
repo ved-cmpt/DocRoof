@@ -1,16 +1,55 @@
 # Status
 
-Last updated: 2026-11-15 — **all three phases implemented, verified locally and on GitHub Actions. Published at
-https://github.com/ved-cmpt/DocRoof (release v1.0.0). Hosted deployment: NOT COMPLETE** (needs the owner's Render
-and Azure accounts; see [OWNER_TODO.md](OWNER_TODO.md)).
+Last updated: 2026-12-15 — **all three phases implemented, verified locally and on GitHub Actions. Published at
+https://github.com/ved-cmpt/DocRoof (release v1.0.0). Hosted deployment: COMPLETE — live at
+https://docroof.onrender.com** (Render free web service + Azure SQL Database free offer, database `docroof`); the
+smoke test passed against it (see [Go-live](#go-live-2026-12-15)).
+
+## Go-live (2026-12-15)
+
+The owner created the Azure SQL Database free offer (database `docroof`) and the Render free web service from
+`infra/render.yaml`. Verification against the live site:
+
+| Command | Result |
+| --- | --- |
+| `Invoke-WebRequest https://docroof.onrender.com/health` (warm-up, 120 s timeout) | `200 Healthy` in under 1 s — the instance was already awake, so no cold start was measured |
+| `./scripts/smoke.ps1 -BaseUrl https://docroof.onrender.com` | **passed** (output below) |
+| `curl -sI https://docroof.onrender.com/` | `200`; `strict-transport-security: max-age=31536000; includeSubDomains`, CSP, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `x-render-origin-server: Kestrel` |
+| `gh repo edit ved-cmpt/DocRoof --homepage https://docroof.onrender.com` | homepage set; read back with `gh repo view --json homepageUrl` |
+
+```
+GET /health                  OK 200
+GET /health/ready            OK 200
+GET / (landing)              OK app shell served
+GET antiforgery token        OK token
+POST /api/demo/start         OK c05f953c-39d3-4b24-bccd-eb33177c325d
+GET /api/auth/me             OK project 9879a33c-c1a2-461c-9b92-f2edd051a89e
+GET project documents        OK 9 documents
+Smoke test passed for https://docroof.onrender.com
+```
+
+The IDs are a throwaway guest workspace (deleted after 24 h). Site and docs changes on branch `go-live`: README live
+link, badge and cold-start note; case study status "Deployed" with a link (`LIVE_URL` in
+`web/src/app/shared/site.ts`); docs/DEPLOYMENT.md live-environment section; OWNER_TODO trimmed; new e2e test that the
+case study reports the deployment.
+
+| Command (local, Windows 11) | Result |
+| --- | --- |
+| `dotnet format api/DocRoof.slnx --verify-no-changes` | exit 0 |
+| `dotnet build api/DocRoof.slnx` | 0 warnings, 0 errors |
+| `dotnet test api/DocRoof.slnx` | Unit **121 passed**, integration **57 passed** (Testcontainers SQL Server 2022) |
+| `npm run lint` · `npm run format:check` | all files pass · Prettier clean |
+| `npm test -- --watch=false` | 10 files, **37 tests passed** |
+| `npm run build` | bundle generated, no budget warnings (initial 465.3 kB raw / 113.6 kB transfer) |
+| `npx playwright test --project=chromium` (local API + dev server) | **15 passed** (14 existing + the new case-study deployment test) |
 
 ## Phase checklist
 
 - [x] **Phase 1 — Foundation + vertical slice** (commits `acf63a6`, `4cfd2c6`, `23e731b`)
 - [x] **Phase 2 — Domain workflows** (commits `46a1f2c`, `e2ef1dd`)
 - [x] **Phase 3 — Hardening, presentation, deployment readiness** (this commit set)
-- [ ] Hosted deployment — **not done**: no cloud accounts were available. Image, `infra/render.yaml`,
-  `infra/azure/sql-free.bicep`, docs/DEPLOYMENT.md and smoke scripts are ready.
+- [x] **Hosted deployment** — live at https://docroof.onrender.com (Render free web service + Azure SQL Database
+  free offer); smoke test passed 2026-12-15.
 - [x] Published on GitHub — public repository https://github.com/ved-cmpt/DocRoof, CI green on `main`, branch
   protection on `main`, release [v1.0.0](https://github.com/ved-cmpt/DocRoof/releases/tag/v1.0.0).
 - [x] **UI redesign** (branch `redesign`) — new brand, sidebar app shell and consistent screens; see below.
@@ -176,7 +215,8 @@ Dependabot opened PRs #1 (docker), #2 (actions) and #3 (npm) on first push. They
 
 ## Known issues and limitations
 
-- Hosted deployment not done (owner accounts: Render + Azure SQL free offer).
+- Free-tier hosting: the Render instance sleeps after ~15 minutes idle and the serverless database can auto-pause,
+  so the first request after a quiet period can take up to a minute. Render `autoDeploy` is off; redeploy manually.
 - Mobile Lighthouse performance (84 after the redesign; LCP 3.7 s) is limited by client-side rendering of the landing
   page; prerendering `/` and `/case-study` would be the next step.
 - No malware scanning, no OCR, heuristic PDF active-content detection, in-app notifications only (see SECURITY.md).
@@ -185,8 +225,8 @@ Dependabot opened PRs #1 (docker), #2 (actions) and #3 (npm) on first push. They
 
 ## Owner actions needed
 
-See [OWNER_TODO.md](OWNER_TODO.md): deploy (Azure SQL free offer + Render free web service), record the real smoke
-output here, and review the open Dependabot PRs.
+See [OWNER_TODO.md](OWNER_TODO.md): review the open Dependabot PRs (#1, #2, #8), then redeploy on Render and rerun
+the smoke test.
 
 ## Next steps (optional)
 

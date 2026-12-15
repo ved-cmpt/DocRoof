@@ -1,12 +1,19 @@
 # DocRoof
 
 [![ci](https://github.com/ved-cmpt/DocRoof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ved-cmpt/DocRoof/actions/workflows/ci.yml)
+[![live demo](https://img.shields.io/badge/live%20demo-docroof.onrender.com-A84A28)](https://docroof.onrender.com)
 
 **Every document, decision, and revision stays traceable.**
 
 DocRoof is an enterprise-style construction **document control** system: versioned drawings and specifications,
 RFIs that cite an exact revision and page, submittal reviews, approval histories, an append-only audit trail and
 rules-based metadata extraction with page citations — built with Angular, ASP.NET Core (.NET 10) and SQL Server 2022.
+
+**Live demo: https://docroof.onrender.com** — choose **Try the live demo** for a private guest workspace (no sign-up).
+
+> **Free-tier cold start:** the demo runs on a Render free web service with the Azure SQL Database free offer. After
+> about 15 minutes without traffic the service sleeps and the serverless database may pause, so the first request can
+> take up to a minute; after that it is fast.
 
 > Independent portfolio project. Not affiliated with, endorsed by, or a recreation of any company's systems.
 > All people, projects and documents are fictitious.
@@ -17,18 +24,20 @@ rules-based metadata extraction with page citations — built with Angular, ASP.
 
 All three planned phases are built and tested locally (see [docs/STATUS.md](docs/STATUS.md) for every command and
 its real result) and CI runs on every push and pull request
-([GitHub Actions](https://github.com/ved-cmpt/DocRoof/actions/workflows/ci.yml)). **Hosted deployment is not complete** — it needs the owner's accounts; the image, infrastructure
-templates and smoke scripts are ready ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/OWNER_TODO.md](docs/OWNER_TODO.md)).
+([GitHub Actions](https://github.com/ved-cmpt/DocRoof/actions/workflows/ci.yml)). **Deployed** at
+https://docroof.onrender.com (Render free web service + Azure SQL Database free offer); `scripts/smoke.ps1` passes
+against the live site ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
-| Check (last local run, 2026-11-15) | Result |
+| Check (last local run, 2026-12-15) | Result |
 | --- | --- |
 | Backend unit tests (xUnit) | 121 passed |
 | Backend integration tests (WebApplicationFactory + Testcontainers SQL Server 2022) | 57 passed |
 | Angular unit tests (Vitest) | 37 passed |
-| Playwright end-to-end (Chromium, incl. axe WCAG 2.1 AA) | 14 passed |
+| Playwright end-to-end (Chromium, incl. axe WCAG 2.1 AA) | 15 passed |
 | Lint / format (ESLint, Prettier, `dotnet format`) | clean |
 | Dependency audits (`dotnet list package --vulnerable`, `npm audit --omit=dev`) | 0 known vulnerabilities |
-| Production Docker image + `scripts/smoke.ps1` / `smoke.sh` | passed locally |
+| Production Docker image + `scripts/smoke.ps1` / `smoke.sh` | passed locally (2026-11-15) |
+| `scripts/smoke.ps1 -BaseUrl https://docroof.onrender.com` (2026-12-15) | passed: health, readiness, landing, demo start, 9 documents |
 | Lighthouse, landing page, production image (measured before the terracotta theme) | mobile 84 / 100 / 100 / 100 · desktop 99 / 100 / 100 / 100 (perf / a11y / best practices / SEO) |
 
 ## Quick start (Windows PowerShell)
@@ -132,8 +141,8 @@ The six must-pass domain tests are named `MustPass1_…` to `MustPass6_…` (tra
 ## Limitations
 
 No malware scanning or OCR; rules-based extraction is tuned to title-block conventions; in-app notifications only;
-PDF active-content detection is heuristic; mobile Lighthouse performance is limited by client-side rendering; hosted
-deployment pending owner accounts. Full list: [SECURITY.md](SECURITY.md) and the case study page.
+PDF active-content detection is heuristic; mobile Lighthouse performance is limited by client-side rendering; the
+free-tier hosting sleeps when idle (cold start up to a minute). Full list: [SECURITY.md](SECURITY.md) and the case study page.
 
 ## Documentation
 
