@@ -21,3 +21,17 @@ test('landing → Try the demo → register shows seeded documents', async ({ pa
   await expect(page.getByRole('button', { name: /MCC-M-23-05-00_R0.pdf/ })).toBeVisible();
   await expect(page.getByText('Superseded').first()).toBeVisible();
 });
+
+test('case study reports the hosted deployment and links to the live site', async ({ page }) => {
+  await page.goto('/case-study');
+  const status = page.getByRole('note');
+  await expect(status).toContainText('Deployed');
+  await expect(status).toContainText('Azure SQL Database free offer');
+  await expect(status.getByRole('link', { name: 'docroof.onrender.com' })).toHaveAttribute(
+    'href',
+    'https://docroof.onrender.com',
+  );
+  const deploy = page.locator('section#deploy');
+  await expect(deploy).not.toContainText('not complete');
+  await expect(deploy.getByRole('link', { name: 'docroof.onrender.com' })).toBeVisible();
+});

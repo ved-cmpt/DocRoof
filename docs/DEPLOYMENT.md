@@ -1,8 +1,25 @@
 # Deployment
 
-**Status: NOT COMPLETE.** Everything needed is in the repository and the production image was built and
-smoke-tested locally (see docs/STATUS.md), but no hosted environment exists yet: it needs the owner's accounts.
-Nothing below has been run against a real cloud account.
+**Status: COMPLETE.** DocRoof is live at **https://docroof.onrender.com**: the production image runs as a Render
+free web service and uses an Azure SQL Database free-offer database named `docroof` (data and uploaded files). The
+owner created both accounts and services; `scripts/smoke.ps1` passed against the live site on 2026-12-15 (output in
+docs/STATUS.md).
+
+## Live environment
+
+| Item | Value |
+| --- | --- |
+| URL | https://docroof.onrender.com (also the GitHub repository homepage) |
+| App | Render free web service from `infra/render.yaml`, Docker runtime, health check `/health/ready`, `autoDeploy: false` |
+| Database | Azure SQL Database free offer, database `docroof`, `Storage__Mode=Database` |
+| TLS / headers | Render terminates TLS; the app sends HSTS, CSP, `X-Frame-Options: DENY` and `nosniff` (checked with `curl -sI` on 2026-12-15) |
+
+**Cold start:** free Render instances sleep after about 15 minutes without traffic and the serverless database can
+auto-pause, so the first request after a quiet period can take up to a minute. The recommended `Connection Timeout=90` in
+the connection string (see below) absorbs the database resume. Allow ~60 s before treating a first failure as an outage.
+
+**Redeploying:** the blueprint sets `autoDeploy: false`, so merging to `main` does not redeploy. Use **Manual Deploy →
+Deploy latest commit** in the Render dashboard, then run the smoke test again.
 
 ## Target ($0 preferred)
 
@@ -81,11 +98,11 @@ HTTPS, issues `Secure` cookies and sends HSTS.
 ### 3. Verify
 
 ```bash
-./scripts/smoke.sh https://<your-service>.onrender.com
+./scripts/smoke.sh https://docroof.onrender.com
 ```
 
 ```powershell
-./scripts/smoke.ps1 -BaseUrl https://<your-service>.onrender.com
+./scripts/smoke.ps1 -BaseUrl https://docroof.onrender.com
 ```
 
 The smoke test checks `/health`, `/health/ready`, that the landing page is served, that a guest demo starts and that
@@ -93,8 +110,9 @@ the seeded register lists documents. Then open the site, choose **Try the live d
 
 ### 4. After deploying
 
-- Update `GITHUB_URL` in `web/src/app/shared/site.ts` and the link in README.
-- Update docs/STATUS.md with the real URL and smoke-test output (only after it actually passes).
+- Set `LIVE_URL` in `web/src/app/shared/site.ts` and the live link in README (done for docroof.onrender.com).
+- Set the repository homepage: `gh repo edit ved-cmpt/DocRoof --homepage https://docroof.onrender.com` (done).
+- Update docs/STATUS.md with the real URL and smoke-test output (only after it actually passes; done 2026-12-15).
 
 ## Operations
 

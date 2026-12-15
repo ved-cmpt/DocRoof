@@ -161,3 +161,16 @@ and behaviour are as in ADR-024, and every colour is still a token in `web/src/s
   (axe `link-in-text-block`, WCAG 1.4.1); this also failed under the teal theme but no test covered the case study.
 - **Assets.** Logo mark, favicon SVG/PNG, touch icon, social image, README screenshots and product-tour crops were
   regenerated from the running app; the landing preview and case-study diagrams follow the tokens.
+
+## ADR-026 — Go-live on free-tier hosting
+DocRoof is live at https://docroof.onrender.com: the production image as a Render free web service, data and uploaded
+files in an Azure SQL Database free-offer database (`docroof`, `Storage__Mode=Database`). Accounts and secrets stay with
+the owner.
+
+- **Cold starts are accepted, not hidden.** The free instance sleeps when idle and the serverless database auto-pauses
+  instead of billing. README, the case study and docs/DEPLOYMENT.md say so; no keep-alive pinger is added, because it
+  would only spend the monthly free allowance.
+- **Manual deploys.** `infra/render.yaml` keeps `autoDeploy: false`, so a merge to `main` never ships untested
+  dependency bumps by itself; the owner deploys from the dashboard and reruns `scripts/smoke.ps1`.
+- **One constant for the URL.** `LIVE_URL` in `web/src/app/shared/site.ts` next to `GITHUB_URL`; the case study links
+  to it, and an e2e test checks that the case study reports the deployment.
