@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PublicFooterComponent, PublicHeaderComponent } from '../../shared/brand';
-import { GITHUB_URL, MEASURED_TESTS } from '../../shared/site';
+import { GITHUB_URL, LIVE_URL, MEASURED_TESTS } from '../../shared/site';
 import { IconComponent } from '../../shared/ui';
 
 @Component({
@@ -14,6 +14,7 @@ export class CaseStudyPage implements AfterViewInit, OnDestroy {
   private readonly host = inject(ElementRef<HTMLElement>);
   protected readonly counts = MEASURED_TESTS;
   protected readonly githubUrl = GITHUB_URL;
+  protected readonly liveUrl = LIVE_URL;
   protected readonly toc = [
     { id: 'problem', label: 'Problem' },
     { id: 'roles', label: 'Roles' },

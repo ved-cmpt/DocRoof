@@ -11,8 +11,10 @@
       <div class="status" role="note">
         <app-icon name="info" [size]="16" />
         <p>
-          All three planned phases are built and tested, and CI runs on GitHub. The hosted demo is
-          <strong>not live yet</strong> (it needs the owner's accounts). Numbers come from
+          All three planned phases are built and tested, and CI runs on GitHub.
+          <strong>Deployed:</strong> the demo is live at
+          <a [href]="liveUrl" rel="noopener" target="_blank">docroof.onrender.com</a>, hosted on
+          Render with the Azure SQL Database free offer. Numbers come from
           <a [href]="githubUrl + '/blob/main/docs/STATUS.md'" rel="noopener" target="_blank"
             >docs/STATUS.md</a
           >; source at
@@ -323,9 +325,13 @@
           </svg>
         </figure>
         <p>
-          The image, Render blueprint, Azure SQL Bicep template and smoke scripts are in the
-          repository, and the image passes the smoke test locally.
-          <strong>Hosted deployment: not complete.</strong>
+          <strong>Deployed</strong> at
+          <a [href]="liveUrl" rel="noopener" target="_blank">docroof.onrender.com</a>: the
+          production image runs as a Render free web service and stores data and uploaded files in
+          an Azure SQL Database free-offer instance. The image, Render blueprint, Azure SQL Bicep
+          template and smoke scripts are in the repository, and the smoke test passes against the
+          live site. Free instances sleep when idle, so the first visit after a quiet spell can take
+          about a minute.
         </p>
       </section>
 
