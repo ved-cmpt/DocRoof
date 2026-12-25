@@ -150,7 +150,7 @@ free-tier hosting sleeps when idle (cold start up to a minute). Full list: [SECU
 - [docs/STATUS.md](docs/STATUS.md) — what works, commands run, real results
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATABASE.md](docs/DATABASE.md) · [docs/API.md](docs/API.md)
 - [docs/EXTRACTION.md](docs/EXTRACTION.md) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · [docs/DECISIONS.md](docs/DECISIONS.md)
-- [SECURITY.md](SECURITY.md) · [docs/OWNER_TODO.md](docs/OWNER_TODO.md) · [AGENTS.md](AGENTS.md)
+- [SECURITY.md](SECURITY.md) · [docs/OWNER_TODO.md](docs/OWNER_TODO.md)
 
 ## Licence
 

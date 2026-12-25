@@ -9,7 +9,7 @@ Tagline: "Every document, decision, and revision stays traceable."
 It is NOT affiliated with, endorsed by, or a recreation of any real company's systems. No real company names, logos, branding, project data, documents or employee identities are used. All people, projects and documents are fictitious.
 
 ## Hard rules (every file, commit and phase)
-1. No AI tool, assistant or vendor names in any tracked file, code comment, commit message, branch name or Git history. No co-author or "generated with" trailers. Private notes live in `.local/` (excluded via `.git/info/exclude`).
+1. Private notes live in `.local/` (excluded via `.git/info/exclude`) and are never committed.
 2. Never commit secrets. Ship `.env.example` only. Intentionally public demo passwords are documented in SECURITY.md.
 3. Never claim results that were not measured. docs/STATUS.md reports only what was actually run, with exact commands and real outcomes.
 4. Few pull requests: work locally on `main` with meaningful conventional commits. Never force-push or rewrite history.
@@ -48,7 +48,7 @@ A fictitious commercial building team notices ambiguity in the latest HVAC speci
 - PDFs: generate synthetic seed PDFs with a permissively licensed .NET library (e.g. PDFsharp/MigraDoc MIT, or QuestPDF Community licence — record the choice and licence). Extract text per page with UglyToad.PdfPig.
 - Tests: xUnit unit tests, integration tests with WebApplicationFactory + Testcontainers SQL Server, Angular component/service tests, Playwright e2e smoke.
 - Tooling: Git, GitHub Actions (build, lint/format check, tests), Docker Compose for SQL Server (+ optional API), `.editorconfig`, `dotnet format`, ESLint/Prettier.
-- Repo layout: `/web` (Angular marketing + app), `/api` (ASP.NET Core solution: Api, Domain/Application, Infrastructure), `/tests` (backend tests; e2e under `/tests/e2e` or `/web/e2e`), `/scripts`, `/infra`, `/docs`, README.md, AGENTS.md, `.github/workflows`. Modular monolith; no extra services unless truly needed.
+- Repo layout: `/web` (Angular marketing + app), `/api` (ASP.NET Core solution: Api, Domain/Application, Infrastructure), `/tests` (backend tests; e2e under `/tests/e2e` or `/web/e2e`), `/scripts`, `/infra`, `/docs`, README.md, `.github/workflows`. Modular monolith; no extra services unless truly needed.
 - Request flow: Angular → HTTPS ASP.NET Core API → SQL Server. The browser never touches SQL. All mutations go through service-layer validation, authorization, transaction and audit.
 
 ## Entities and invariants
