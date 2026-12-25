@@ -107,4 +107,4 @@ file first (Database storage mode joins the same transaction; local-disk bytes a
 
 - Create/upgrade: the API applies migrations at startup when `Database:MigrateOnStartup=true` (on in Development).
 - Reset: `./scripts/reset-local-db.ps1` drops the local database and `data/files`.
-- New migration: see the README.
+- New migration: `dotnet dotnet-ef migrations add <Name> --project api/src/DocRoof.Infrastructure --startup-project api/src/DocRoof.Infrastructure --output-dir Data/Migrations`.
